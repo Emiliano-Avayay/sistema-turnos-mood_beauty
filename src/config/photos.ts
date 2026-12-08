@@ -39,10 +39,23 @@ const nails = {
   },
 } satisfies Record<string, PhotoSlot>
 
-/** Hero: dos polaroids. Hoy ambas son de uñas (aún no hay fotos reales de trenzas). */
+const braids = {
+  dosTrenzas: {
+    src: 'photos/trenzas-dos-trenzas-mono-celeste.webp',
+    alt: 'Cabello oscuro peinado con dos trenzas pegadas a la cabeza, atadas con un moño de cinta celeste',
+    position: '50% 38%',
+  },
+  rodete: {
+    src: 'photos/trenzas-rodete-trenzado.webp',
+    alt: 'Cabello castaño recogido en un rodete con trenzas que bordean la cabeza, visto de atrás',
+    position: '50% 52%',
+  },
+} satisfies Record<string, PhotoSlot>
+
+/** Hero: una polaroid de uñas y una de trenzas. */
 export const heroPhotos: { primary: PhotoSlot; secondary: PhotoSlot } = {
   primary: nails.cereza,
-  secondary: nails.cromadas,
+  secondary: braids.dosTrenzas,
 }
 
 /** Sin foto: se muestra una ilustración decorativa. */
@@ -65,12 +78,14 @@ export const servicePhotos: Record<string, PhotoSlot> = {
 /** Fotos de la sección Servicios > Uñas (muestra general, sin asociarlas a una técnica). */
 export const nailsShowcase: PhotoSlot[] = [nails.lavanda, nails.amarillo]
 
-/** Fotos de trenzas para la sección Servicios (vacío hasta tener fotos reales). */
-export const braidsShowcase: PhotoSlot[] = []
+/** Fotos de trenzas para Servicios > Trenzas (se muestra cuando hay 2 o más). */
+export const braidsShowcase: PhotoSlot[] = [braids.dosTrenzas, braids.rodete]
 
 export const galleryItems: GalleryItem[] = [
   { id: 'u1', category: 'unas', ...nails.cereza },
   { id: 'u2', category: 'unas', ...nails.cromadas },
   { id: 'u3', category: 'unas', ...nails.lavanda },
+  { id: 't1', category: 'trenzas', ...braids.dosTrenzas },
+  { id: 't2', category: 'trenzas', ...braids.rodete },
   { id: 'u4', category: 'unas', ...nails.amarillo },
 ]

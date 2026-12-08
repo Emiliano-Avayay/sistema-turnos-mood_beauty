@@ -153,8 +153,12 @@ async function runUi() {
 
   // Galería: filtros y ampliación
   const gallery = page.locator('#galeria')
-  assert.equal(await gallery.locator('ul > li').count(), 4, 'la galería muestra las 4 fotos reales')
-  assert.equal(await gallery.getByRole('group', { name: 'Filtrar galería' }).count(), 0, 'sin fotos de trenzas no hay filtros')
+  await gallery.getByRole('button', { name: 'Trenzas', exact: true }).click()
+  assert.equal(await gallery.locator('ul > li').count(), 2, 'el filtro Trenzas muestra 2')
+  await gallery.getByRole('button', { name: 'Uñas', exact: true }).click()
+  assert.equal(await gallery.locator('ul > li').count(), 4, 'el filtro Uñas muestra 4')
+  await gallery.getByRole('button', { name: 'Todo', exact: true }).click()
+  assert.equal(await gallery.locator('ul > li').count(), 6, 'Todo muestra las 6 fotos reales')
   assert.equal(await page.getByText(/foto pendiente/i).count(), 0, 'no hay carteles de foto pendiente')
   await gallery.getByRole('button', { name: /Ampliar foto/ }).first().click()
   const dialog = page.getByRole('dialog')

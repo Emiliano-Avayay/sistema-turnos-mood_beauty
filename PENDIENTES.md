@@ -20,9 +20,9 @@ Pendiente de prueba manual: abrir el enlace desde un celular real con WhatsApp i
 
 ## Fotografías — `src/config/photos.ts` (archivos en `public/photos/`, originales en `fotos-originales/`)
 
-✅ Incorporadas 4 fotos reales de uñas (WebP 1000 px): Hero (2), Servicios > Uñas (2) y Galería (las 4). Textos `alt` descriptivos, sin atribuir técnicas.
+✅ Incorporadas 4 fotos reales de uñas y 2 de trenzas (WebP 1000 px): Hero (uñas + trenzas), Servicios > Uñas (2), Servicios > Trenzas (2) y Galería (las 6). Textos `alt` descriptivos, sin atribuir técnicas.
 
-- [ ] **Fotos de trenzas** (no hay todavía): agregarlas en `braidsShowcase` y `galleryItems` (categoría `trenzas`; el filtro de la galería aparece solo). Hoy las trenzas usan ilustración/iconografía.
+- [ ] **Más fotos de trenzas** (hoy hay 2): agregarlas en `galleryItems` (categoría `trenzas`) y, si se quiere, en `braidsShowcase`. Las tarjetas de servicio de trenzas usan iconografía.
 - [ ] **Foto de Magalí** para "Sobre mí" (`aboutPhoto`, se recorta en círculo). Hoy: ilustración decorativa.
 - [ ] Más fotos de uñas si se quiere ampliar la galería (preferentemente 4:5, ~1200 px).
 - [ ] Confirmar con Magalí qué técnica es cada foto (semi / kapping / soft) para poder asociarlas a cada servicio (`servicePhotos`).

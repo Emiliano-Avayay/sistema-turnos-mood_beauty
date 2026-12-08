@@ -56,7 +56,7 @@ function ServiceCard({
 
 /** Fila de fotos reales de la categoría. Si no hay fotos, no se muestra nada. */
 function Showcase({ photos, kind }: { photos: PhotoSlot[]; kind: PhotoKind }) {
-  if (photos.length === 0) return null
+  if (photos.length < 2) return null
   return (
     <ul className="mb-4 grid grid-cols-2 gap-3 sm:gap-4">
       {photos.map((p) => (

@@ -21,10 +21,10 @@ function HeroCollage() {
         <Bow className="absolute -left-[9%] -top-[9%] w-[40%] -rotate-[18deg] text-wine-700 drop-shadow-sm" />
       </figure>
 
-      {/* Polaroid secundaria */}
+      {/* Polaroid de trenzas */}
       <figure className="polaroid absolute right-[2%] top-[3%] w-[48%] rotate-[3.5deg]">
         <div className="aspect-[4/5] overflow-hidden bg-blush-200">
-          <Photo slot={heroPhotos.secondary} kind="nails" priority />
+          <Photo slot={heroPhotos.secondary} kind="braids" priority />
         </div>
       </figure>
 
