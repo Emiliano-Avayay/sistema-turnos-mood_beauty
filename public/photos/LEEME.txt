@@ -1,0 +1,1 @@
+Fotos WebP optimizadas (1000 px). Originales en fotos-originales/. Se referencian en src/config/photos.ts
