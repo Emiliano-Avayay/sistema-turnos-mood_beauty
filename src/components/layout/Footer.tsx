@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer className="bg-wine-900 pb-28 pt-10 text-blush-200 lg:pb-10">
       <Container className="flex flex-col items-center gap-5 text-center">
-        <Logo className="text-[3.2rem] !text-white [&_svg]:!text-blush-300" />
+        <Logo className="w-40" />
         <p className="flex items-center gap-2 font-serif text-lg italic text-blush-200">
           {business.slogan} <Heart className="h-4 w-4" />
         </p>

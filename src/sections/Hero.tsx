@@ -50,7 +50,7 @@ export function Hero() {
             <h1 id="hero-titulo" className="sr-only">
               {business.name}: uñas y trenzas en {business.location}
             </h1>
-            <Logo className="mx-auto mt-3 text-[5.4rem] sm:text-[7rem] lg:mx-0 lg:text-[8.6rem]" />
+            <Logo className="mx-auto mt-2 w-60 sm:w-72 lg:mx-0 lg:w-80" />
             <p className="mt-2 flex items-center justify-center gap-2 font-serif text-xl italic text-wine-800 sm:text-2xl lg:justify-start">
               {business.slogan}
               <Heart className="h-5 w-5 text-wine-500" />

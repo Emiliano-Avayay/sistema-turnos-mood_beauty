@@ -58,7 +58,7 @@ export function Header() {
           className="justify-self-center rounded-xl py-1 lg:justify-self-start"
           onClick={() => setOpen(false)}
         >
-          <Logo bow={false} className="text-[2.35rem] lg:text-[2.6rem]" />
+          <Logo variant="mark" className="h-11 w-auto !rounded-xl lg:h-12" />
         </a>
 
         <nav aria-label="Principal" className="hidden items-center justify-center gap-1 lg:flex">
