@@ -63,6 +63,16 @@ async function runFlow(name, viewport) {
   await page.getByRole('button', { name: /^miércoles 28 de enero/ }).click()
   await booking(page).getByText('14:00', { exact: true }).click()
   await shot('2-fecha')
+
+  // "Otro horario": pide el detalle y vuelve a un horario habitual
+  await booking(page).getByText('Otro horario', { exact: true }).click()
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await page.getByText('Escribí qué horario te vendría bien.').waitFor()
+  await page.getByLabel('¿Qué horario te vendría bien?').fill('después de las 20 hs')
+  await page.getByText('Otro horario a coordinar: después de las 20 hs').locator('visible=true').first().waitFor()
+  await shot('2b-otro-horario')
+  log(`[${name}] "Otro horario": exige detalle y lo muestra`)
+  await booking(page).getByText('14:00', { exact: true }).click()
   await page.getByRole('button', { name: 'Continuar' }).click()
 
   // 4) Datos
@@ -116,18 +126,18 @@ async function runCustomFlow() {
   await page.goto(BASE_URL)
   await page.getByRole('button', { name: 'Elegir: Soft gel' }).click()
   await page.waitForTimeout(1200)
-  assert.equal(await totalText(page), '$17.000')
+  assert.equal(await totalText(page), '$16.000')
   await page.getByRole('button', { name: /Sumar trenzas a tu turno/ }).click()
   await booking(page).getByText('Trenzas individuales', { exact: true }).click()
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Una más' }).click() // 4 trenzas
-  assert.equal(await totalText(page), '$25.000')
+  assert.equal(await totalText(page), '$24.000')
   assert.ok(await page.getByText(/Hay una promo para tu combinación/).isVisible())
-  log('[custom] soft gel + 4 trenzas sin promo = $25.000 y se sugiere la promo')
+  log('[custom] soft gel + 4 trenzas sin promo = $24.000 y se sugiere la promo')
   await page.getByRole('button', { name: 'Aplicar promo' }).click()
   assert.equal(await totalText(page), '$20.000')
   await page.getByRole('button', { name: 'Una más' }).click() // 5 trenzas → promo deja de aplicar
-  assert.equal(await totalText(page), '$27.000')
-  log('[custom] con 5 trenzas la promo deja de aplicar → $27.000')
+  assert.equal(await totalText(page), '$26.000')
+  log('[custom] con 5 trenzas la promo deja de aplicar → $26.000')
   assert.deepEqual(problems, [])
   await context.close()
 }

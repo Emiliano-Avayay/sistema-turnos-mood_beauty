@@ -5,7 +5,8 @@ import {
   MONTH_NAMES,
   formatDateLong,
   formatDateLongCap,
-  formatTime,
+  formatTimePreference,
+  OTHER_TIME,
   getDateWindow,
   getMonthCells,
   isDateSelectable,
@@ -15,7 +16,8 @@ import {
   businessToday,
 } from '../lib/dates'
 import { useBooking } from './context'
-import { ChoiceChip, FieldError, InfoNote } from './controls'
+import { ChoiceChip, Field, FieldError, InfoNote } from './controls'
+import { inputClass } from './styles'
 
 const WEEK_HEAD = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
 
@@ -112,6 +114,7 @@ function Calendar() {
 export function StepSchedule() {
   const { state, dispatch, now } = useBooking()
   const timeName = useId()
+  const otherId = useId()
   const hasDate = Boolean(state.date)
 
   return (
@@ -144,14 +147,38 @@ export function StepSchedule() {
               {time}
             </ChoiceChip>
           ))}
+          <ChoiceChip
+            name={timeName}
+            checked={state.time === OTHER_TIME}
+            disabled={!hasDate}
+            onChange={() => dispatch({ type: 'setTime', time: OTHER_TIME })}
+          >
+            Otro horario
+          </ChoiceChip>
         </div>
+        {state.time === OTHER_TIME ? (
+          <div className="mt-3">
+            <Field id={otherId} label="¿Qué horario te vendría bien?" hint="Se envía en el mensaje y Magalí lo coordina con vos.">
+              <input
+                id={otherId}
+                type="text"
+                maxLength={60}
+                enterKeyHint="done"
+                placeholder="Ej.: después de las 20 hs, o a la mañana"
+                value={state.otherTime}
+                onChange={(e) => dispatch({ type: 'setOtherTime', value: e.target.value })}
+                className={inputClass(Boolean(state.errors.time))}
+              />
+            </Field>
+          </div>
+        ) : null}
         {!hasDate ? <p className="mt-2 text-sm text-ink-soft">Elegí primero una fecha para ver los horarios.</p> : null}
         <FieldError id="time-error" message={state.errors.time} />
       </fieldset>
 
       {state.date && state.time ? (
         <p className="rounded-2xl bg-blush-200 px-4 py-3 font-bold text-wine-800" aria-live="polite">
-          Tu preferencia: {formatDateLongCap(state.date)} · {formatTime(state.time)}
+          Tu preferencia: {formatDateLongCap(state.date)} · {formatTimePreference(state.time, state.otherTime)}
         </p>
       ) : null}
 

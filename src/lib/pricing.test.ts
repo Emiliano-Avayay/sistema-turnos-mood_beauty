@@ -15,7 +15,7 @@ describe('calculatePrice — uñas', () => {
   it('suma cada servicio de uñas con su precio de lista', () => {
     expect(calculatePrice(sel({ nailServiceId: 'semi' })).total).toBe(12000)
     expect(calculatePrice(sel({ nailServiceId: 'kapping' })).total).toBe(14000)
-    expect(calculatePrice(sel({ nailServiceId: 'soft' })).total).toBe(17000)
+    expect(calculatePrice(sel({ nailServiceId: 'soft' })).total).toBe(16000)
     expect(calculatePrice(sel({ nailServiceId: 'removal' })).total).toBe(5000)
   })
 
@@ -74,7 +74,7 @@ describe('calculatePrice — trenzas', () => {
 
   it('uñas + trenzas sin promo suman los precios individuales', () => {
     const price = calculatePrice(sel({ nailServiceId: 'soft', braidMode: 'individual', braidQuantity: 4 }))
-    expect(price.total).toBe(17000 + 8000)
+    expect(price.total).toBe(16000 + 8000)
     expect(price.estimated).toBe(true)
   })
 })

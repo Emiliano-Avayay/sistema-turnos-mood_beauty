@@ -15,12 +15,33 @@ function iconFor(label: string): ReactNode {
   return <NailPolishIcon className={cls} />
 }
 
+/** Cinta destacada (debajo del hero) que lleva a la sección de Mood Points. */
+export function PointsBanner() {
+  const { pointsPerReward, rewardDiscountPercent, referralDiscountPercent } = moodPoints
+  return (
+    <a
+      href="#mood-points"
+      className="group block bg-wine-700 text-white transition hover:bg-wine-800 focus-visible:outline-offset-[-4px]"
+    >
+      <Container className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 py-3.5 text-center sm:py-4">
+        <span className="flex items-center gap-2 font-script text-3xl leading-none sm:text-4xl">
+          <Gift className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" /> Mood Points
+        </span>
+        <span className="text-[0.98rem] font-bold sm:text-lg">
+          Cada {pointsPerReward} puntos = {rewardDiscountPercent}% OFF · Recomendá y ganá {referralDiscountPercent}% de descuento
+        </span>
+        <span className="text-sm font-extrabold underline underline-offset-4 group-hover:no-underline">Ver cómo suman</span>
+      </Container>
+    </a>
+  )
+}
+
 /** Sección exclusivamente informativa: no hay cuentas, saldos ni canje. */
 export function MoodPointsSection() {
   const { rules, pointsPerReward, rewardDiscountPercent, referralDiscountPercent, neverExpire } = moodPoints
 
   return (
-    <section id="mood-points" aria-labelledby="mood-points-titulo" className="relative py-12 sm:py-20">
+    <section id="mood-points" aria-labelledby="mood-points-titulo" className="relative bg-blush-200/55 py-14 sm:py-24">
       <Container>
         <SectionHeading
           id="mood-points-titulo"
@@ -52,7 +73,7 @@ export function MoodPointsSection() {
               <Sparkle className="absolute bottom-6 left-6 h-3.5 w-3.5 animate-twinkle text-white/60 [animation-delay:1.4s]" />
               <Gift className="mx-auto h-10 w-10" strokeWidth={1.4} aria-hidden="true" />
               <p className="mt-2 text-lg font-bold">Cada {pointsPerReward} puntos =</p>
-              <p className="font-script text-6xl leading-[1.1]">{rewardDiscountPercent}% OFF</p>
+              <p className="font-script text-7xl leading-[1.1] sm:text-8xl">{rewardDiscountPercent}% OFF</p>
               <div className="mt-3 flex justify-center gap-1.5 text-blush-300" aria-hidden="true">
                 {Array.from({ length: pointsPerReward }).map((_, i) => (
                   <Heart key={i} filled className="h-5 w-5" />

@@ -7,7 +7,7 @@
  * Importante: se trata de una SOLICITUD. Nunca se usan frases como "turno confirmado".
  */
 import { business, paymentMethods } from '../config/business'
-import { formatDateLongCap, formatTime } from './dates'
+import { OTHER_TIME, formatDateLongCap, formatTimePreference } from './dates'
 import { cleanText, formatARS } from './format'
 import { needsReferencePhoto, type OrderSelection, type PriceBreakdown } from './pricing'
 import type { PaymentMethodId } from '../config/types'
@@ -18,6 +18,8 @@ export interface WhatsAppRequest {
   price: PriceBreakdown
   date: string
   time: string
+  /** Horario propuesto cuando `time` es OTHER_TIME. */
+  otherTime?: string
   payment: PaymentMethodId
   notes: string
 }
@@ -46,7 +48,8 @@ export function buildWhatsAppMessage(req: WhatsAppRequest): string {
   }
   out.push('')
   out.push(`*Fecha preferida:* ${formatDateLongCap(req.date)}`)
-  out.push(`*Horario preferido:* ${formatTime(req.time)}`)
+  out.push(`*Horario preferido:* ${formatTimePreference(req.time, cleanText(req.otherTime ?? ''))}`)
+  if (req.time === OTHER_TIME) out.push('(Ninguno de los horarios habituales me sirve: coordinemos uno distinto.)')
   out.push(`*Método de pago:* ${paymentMethods.find((p) => p.id === req.payment)?.name ?? req.payment}`)
 
   const notes = cleanText(req.notes)

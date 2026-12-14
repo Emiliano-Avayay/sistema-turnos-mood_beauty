@@ -73,7 +73,7 @@ export const nailServices: NailService[] = [
   {
     id: 'semi',
     name: 'Semipermanente',
-    description: 'Color intenso y duradero por más tiempo.',
+    description: 'Esmaltado en gel que se seca con lámpara: color parejo y mucho brillo sobre tu uña natural.',
     price: 12000,
     points: 1,
     acceptsCharms: true,
@@ -81,7 +81,7 @@ export const nailServices: NailService[] = [
   {
     id: 'kapping',
     name: 'Kapping en gel',
-    description: 'Refuerzo en gel que aporta mayor resistencia y duración.',
+    description: 'Capa de gel sobre tu uña natural para darle resistencia y ayudarla a crecer fuerte.',
     price: 14000,
     points: 1,
     acceptsCharms: true,
@@ -89,15 +89,15 @@ export const nailServices: NailService[] = [
   {
     id: 'soft',
     name: 'Soft gel',
-    description: 'Uñas livianas, flexibles y de acabado natural.',
-    price: 17000,
+    description: 'Uñas de gel livianas y flexibles, con acabado natural.',
+    price: 16000,
     points: 2,
     acceptsCharms: true,
   },
   {
     id: 'removal',
     name: 'Retirado',
-    description: 'Retiro seguro del producto, cuidando tus uñas.',
+    description: 'Retiro de manicura realizada en otro lugar, cuidando tus uñas.',
     price: 5000,
     points: 0,
     acceptsCharms: false,
@@ -179,7 +179,7 @@ export const moodPoints = {
   ] satisfies PointsRule[],
   pointsPerReward: 5,
   rewardDiscountPercent: 25,
-  referralDiscountPercent: 10,
+  referralDiscountPercent: 20,
   neverExpire: true,
 }
 

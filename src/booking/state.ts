@@ -4,7 +4,7 @@
  */
 import { bookingRules, braidOptions, promos } from '../config/business'
 import type { BraidModeId, BraidStyleId, NailServiceId, PaymentMethodId, PromoId } from '../config/types'
-import { isSlotAvailable } from '../lib/dates'
+import { OTHER_TIME, isSlotAvailable } from '../lib/dates'
 import {
   emptySelection,
   getApplicablePromo,
@@ -29,6 +29,7 @@ export const initialBookingState: BookingState = {
   selection: emptySelection,
   date: '',
   time: '',
+  otherTime: '',
   name: '',
   payment: '',
   notes: '',
@@ -59,6 +60,7 @@ export type BookingAction =
   | { type: 'setExtraOpen'; open: boolean }
   | { type: 'setDate'; date: string; now: Date }
   | { type: 'setTime'; time: string }
+  | { type: 'setOtherTime'; value: string }
   | { type: 'setName'; value: string }
   | { type: 'setPayment'; value: PaymentMethodId }
   | { type: 'setNotes'; value: string }
@@ -190,7 +192,7 @@ export function bookingReducer(state: BookingState, action: BookingAction): Book
     }
 
     case 'setDate': {
-      const keepTime = state.time && isSlotAvailable(action.date, state.time, action.now)
+      const keepTime = state.time && (state.time === OTHER_TIME || isSlotAvailable(action.date, state.time, action.now))
       return {
         ...state,
         date: action.date,
@@ -202,6 +204,9 @@ export function bookingReducer(state: BookingState, action: BookingAction): Book
 
     case 'setTime':
       return { ...state, time: action.time, errors: withoutError(state.errors, 'time'), requested: false }
+
+    case 'setOtherTime':
+      return { ...state, otherTime: action.value, errors: withoutError(state.errors, 'time'), requested: false }
 
     case 'setName':
       return { ...state, name: action.value, errors: withoutError(state.errors, 'name'), requested: false }

@@ -15,7 +15,7 @@ describe('bookingReducer', () => {
       { type: 'selectNail', id: 'soft' },
       { type: 'toggleCharms' },
     ])
-    expect(calculatePrice(s.selection).total).toBe(18000)
+    expect(calculatePrice(s.selection).total).toBe(17000)
   })
 
   it('el adicional se descarta si se cambia a "retirado"', () => {

@@ -30,6 +30,12 @@ Pendiente de prueba manual: abrir el enlace desde un celular real con WhatsApp i
 
 No se incluyeron reseñas ni trabajos de clientas inventados.
 
+## Cambios pedidos (diciembre) — pendientes de definir
+
+- [ ] **Horarios habituales**: se pidió cambiarlos pero faltan los nuevos valores (hoy 09, 11, 14, 16, 18 hs → `bookingRules.timeSlots`). La opción **"Otro horario"** ya está: la clienta escribe qué horario le viene bien y se envía en el mensaje.
+- [ ] **Retirado / service de soft gel $12.000**: falta aclarar cómo se cobra. Hoy "Retirado" ($5.000) aclara que es retiro de manicura hecha en otro lugar. La condición (soft gel a $12.000 si se hace antes de los 21 días, con hasta 3 uñas pegadas por desprendimiento y cambio de diseño) no está cargada como servicio ni regla de precio hasta confirmarla.
+- [ ] Revisar con Magalí las descripciones nuevas de semipermanente, kapping, soft gel y retirado.
+
 ## Textos a validar con Magalí — `src/config/business.ts`
 
 - [ ] "Sobre mí" (`about`): se usó el texto de la referencia visual, sin biografía inventada.

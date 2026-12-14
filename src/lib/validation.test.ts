@@ -118,6 +118,15 @@ describe('validateRequest', () => {
   })
 })
 
+describe('otro horario a coordinar', () => {
+  it('acepta "otro horario" con detalle', () => {
+    expect(validateRequest(valid({ time: 'otro', otherTime: 'después de las 20 hs' }), NOW)).toEqual({})
+  })
+  it('exige escribir el horario propuesto', () => {
+    expect(validateRequest(valid({ time: 'otro', otherTime: ' ' }), NOW).time).toMatch(/horario/)
+  })
+})
+
 describe('validación por pasos', () => {
   it('valida solo los campos del paso', () => {
     const form = valid({ name: '', acceptedPolicies: false })

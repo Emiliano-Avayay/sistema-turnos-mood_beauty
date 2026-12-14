@@ -1,6 +1,6 @@
 import { Sparkles } from 'lucide-react'
 import { paymentMethods } from '../config/business'
-import { formatDateLongCap, formatTime } from '../lib/dates'
+import { formatDateLongCap, formatTimePreference } from '../lib/dates'
 import { formatARS } from '../lib/format'
 import { useBooking } from './context'
 
@@ -65,7 +65,7 @@ export function OrderSummary({ showSchedule = true }: { showSchedule?: boolean }
           {state.time ? (
             <div className="flex justify-between gap-3">
               <dt className="text-ink-soft">Horario preferido</dt>
-              <dd className="font-bold text-wine-900">{formatTime(state.time)}</dd>
+              <dd className="font-bold text-wine-900">{formatTimePreference(state.time, state.otherTime)}</dd>
             </div>
           ) : null}
           {payment ? (

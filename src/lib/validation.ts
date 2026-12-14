@@ -4,7 +4,7 @@
  */
 import { bookingRules, paymentMethods } from '../config/business'
 import type { PaymentMethodId } from '../config/types'
-import { isDateSelectable, isSlotAvailable, parseDateString } from './dates'
+import { OTHER_TIME, isDateSelectable, isSlotAvailable, parseDateString } from './dates'
 import { cleanText } from './format'
 import {
   getApplicablePromo,
@@ -20,6 +20,8 @@ export interface RequestForm {
   selection: OrderSelection
   date: string
   time: string
+  /** Detalle del horario cuando `time` es OTHER_TIME. */
+  otherTime?: string
   name: string
   payment: PaymentMethodId | ''
   notes: string
@@ -99,6 +101,8 @@ export function validateRequest(form: RequestForm, now: Date): FormErrors {
 
   if (!form.time) {
     errors.time = 'Elegí un horario preferido.'
+  } else if (form.time === OTHER_TIME) {
+    if (cleanText(form.otherTime ?? '').length < 2) errors.time = 'Escribí qué horario te vendría bien.'
   } else if (!errors.date && !isSlotAvailable(form.date, form.time, now)) {
     errors.time = 'Ese horario ya no se puede solicitar. Elegí otro.'
   }

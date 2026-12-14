@@ -136,7 +136,17 @@ export function formatDateLongCap(value: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
+/** Valor especial de horario: la clienta propone otro horario a coordinar. */
+export const OTHER_TIME = 'otro'
+
 /** "14:00" → "14:00 hs". */
 export function formatTime(time: string): string {
   return `${time} hs`
+}
+
+/** Texto de la preferencia de horario (habitual u "otro horario a coordinar"). */
+export function formatTimePreference(time: string, otherTime = ''): string {
+  if (time !== OTHER_TIME) return formatTime(time)
+  const detail = otherTime.replace(/\s+/g, ' ').trim()
+  return detail ? `Otro horario a coordinar: ${detail}` : 'Otro horario a coordinar'
 }

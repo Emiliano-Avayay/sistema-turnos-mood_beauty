@@ -7,7 +7,7 @@ import { About } from './sections/About'
 import { Contact } from './sections/Contact'
 import { Gallery } from './sections/Gallery'
 import { Hero } from './sections/Hero'
-import { MoodPointsSection } from './sections/MoodPoints'
+import { MoodPointsSection, PointsBanner } from './sections/MoodPoints'
 import { Services } from './sections/Services'
 
 export default function App() {
@@ -22,11 +22,12 @@ export default function App() {
       <Header />
       <main id="contenido">
         <Hero />
+        <PointsBanner />
         <About />
         <Services />
+        <MoodPointsSection />
         <Gallery />
         <BookingSection />
-        <MoodPointsSection />
         <Contact />
       </main>
       <Footer />

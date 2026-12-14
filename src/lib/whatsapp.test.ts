@@ -59,7 +59,7 @@ describe('buildWhatsAppMessage', () => {
   it('incluye adicionales', () => {
     const msg = buildWhatsAppMessage(make({ nailServiceId: 'soft', charms: true }))
     expect(msg).toContain('Dijes, perlas o strass')
-    expect(msg).toContain('*Total:* $18.000')
+    expect(msg).toContain('*Total:* $17.000')
   })
 
   it('informa la promoción aplicada sin sumar los servicios por separado', () => {
@@ -100,5 +100,11 @@ describe('buildWhatsAppMessage', () => {
     }
     expect(msg).toContain(formatARS(request.price.total))
     expect(request.price.total).toBe(14000 + 1000 + 6000)
+  })
+
+  it('informa cuando la clienta pide coordinar otro horario', () => {
+    const msg = buildWhatsAppMessage(make({ nailServiceId: 'semi' }, { time: 'otro', otherTime: 'después de las 20' }))
+    expect(msg).toContain('*Horario preferido:* Otro horario a coordinar: después de las 20')
+    expect(msg).toContain('coordinemos uno distinto')
   })
 })

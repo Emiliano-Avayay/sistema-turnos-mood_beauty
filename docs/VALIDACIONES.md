@@ -6,13 +6,13 @@ Ejecutado sobre el build de producción (`npm run build` + `npm run preview`). R
 |---|---|---|
 | Type checking (TypeScript) | `npm run typecheck` | ✅ sin errores |
 | Lint (oxlint, `--deny-warnings`) | `npm run lint` | ✅ 0 advertencias |
-| Pruebas unitarias | `npm test` | ✅ **77 / 77** |
+| Pruebas unitarias | `npm test` | ✅ **83 / 83** |
 | Build de producción | `npm run build` | ✅ JS 312 kB (94.6 kB gzip) · CSS 53 kB (10.7 kB gzip) · `dist/` 912 kB con fuentes e imágenes |
 | Punta a punta (Playwright) | `npm run e2e` | ✅ 32 verificaciones, 0 errores de consola |
 | Accesibilidad (axe-core, WCAG 2.1 A/AA) | `npm run a11y` | ✅ 0 violaciones en 10 estados (móvil 390 y escritorio 1440: inicio, pasos 1–4 con errores) |
 | Responsive + desbordes | `npm run shots` | ✅ sin desborde horizontal en 320, 375, 390, 430, 768, 1366×768 y 1440 |
 
-## Pruebas unitarias (77)
+## Pruebas unitarias (83)
 
 | Archivo | Tests | Cubre |
 |---|---|---|

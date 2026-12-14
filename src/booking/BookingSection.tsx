@@ -111,6 +111,7 @@ export function BookingSection() {
         price,
         date: state.date,
         time: state.time,
+        otherTime: state.otherTime,
         payment: state.payment,
         notes: state.notes,
       }),
