@@ -42,18 +42,22 @@ export function PointsBanner() {
  * la sección de Mood Points ya está a la vista. Lleva a la sección.
  */
 export function PointsBadge() {
+  const [heroVisible, setHeroVisible] = useState(true)
   const [bannerVisible, setBannerVisible] = useState(true)
   const [sectionVisible, setSectionVisible] = useState(false)
   const [bookingVisible, setBookingVisible] = useState(false)
 
   useEffect(() => {
+    const hero = document.getElementById('inicio')
     const banner = document.getElementById('points-banner')
     const section = document.getElementById('mood-points')
     const booking = document.getElementById('reservar')
-    if (!banner || !section || !booking || !('IntersectionObserver' in window)) return
+    if (!hero || !banner || !section || !booking || !('IntersectionObserver' in window)) return
     const a = new IntersectionObserver(([e]) => setBannerVisible(e.isIntersecting), { threshold: 0 })
     const b = new IntersectionObserver(([e]) => setSectionVisible(e.isIntersecting), { threshold: 0.15 })
     const c = new IntersectionObserver(([e]) => setBookingVisible(e.isIntersecting), { threshold: 0.05 })
+    const h = new IntersectionObserver(([e]) => setHeroVisible(e.isIntersecting), { threshold: 0 })
+    h.observe(hero)
     a.observe(banner)
     b.observe(section)
     c.observe(booking)
@@ -61,21 +65,22 @@ export function PointsBadge() {
       a.disconnect()
       b.disconnect()
       c.disconnect()
+      h.disconnect()
     }
   }, [])
 
-  const show = !bannerVisible && !sectionVisible && !bookingVisible
+  const show = !heroVisible && !bannerVisible && !sectionVisible && !bookingVisible
   return (
     <a
       href="#mood-points"
       tabIndex={show ? 0 : -1}
       aria-hidden={!show}
-      className={`fixed bottom-24 left-3 z-30 flex items-center gap-2 rounded-full bg-wine-700 py-2.5 pl-3 pr-4 text-sm font-extrabold text-white shadow-[var(--shadow-lift)] transition duration-300 hover:bg-wine-800 lg:bottom-6 lg:left-6 ${
+      className={`fixed bottom-[5.5rem] right-3 z-30 flex items-center gap-2 rounded-full bg-wine-700 p-3 text-sm font-extrabold lg:py-2.5 lg:pl-3 lg:pr-4 text-white shadow-[var(--shadow-lift)] transition duration-300 hover:bg-wine-800 lg:bottom-6 lg:right-6 ${
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
     >
       <Gift className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
-      <span className="leading-tight">
+      <span className="sr-only leading-tight lg:not-sr-only">
         Mood Points
         <span className="block text-[0.72rem] font-bold text-blush-200">{moodPoints.rewardDiscountPercent}% OFF cada {moodPoints.pointsPerReward} puntos</span>
       </span>
