@@ -112,6 +112,20 @@ export function Services() {
             <NailPolishIcon className="h-7 w-7" />
             <ScriptSubheading>Uñas</ScriptSubheading>
           </div>
+          <div className="mb-4 rounded-3xl bg-blush-200/70 p-4 sm:p-5">
+            <p className="flex items-center gap-2 text-[0.95rem] font-extrabold text-wine-800">
+              <BookOpen className="h-5 w-5 text-wine-500" strokeWidth={1.8} aria-hidden="true" />
+              ¿Qué significa cada servicio?
+            </p>
+            <dl className="mt-3 grid gap-3 md:grid-cols-3">
+              {nailGlossary.map((g) => (
+                <div key={g.id} className="rounded-2xl bg-cream p-3.5">
+                  <dt className="font-script text-2xl leading-none text-wine-700">{g.name}</dt>
+                  <dd className="mt-1.5 text-[0.93rem] leading-snug text-ink-soft">{g.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
           <Showcase photos={nailsShowcase} kind="nails" />
           <div className="grid gap-3.5 md:grid-cols-2">
             {nailServices.map((s) => (
@@ -127,20 +141,6 @@ export function Services() {
                 action="Elegir"
               />
             ))}
-          </div>
-          <div className="mt-4 rounded-3xl bg-blush-200/70 p-4 sm:p-5">
-            <p className="flex items-center gap-2 text-[0.95rem] font-extrabold text-wine-800">
-              <BookOpen className="h-5 w-5 text-wine-500" strokeWidth={1.8} aria-hidden="true" />
-              ¿Qué significa cada servicio?
-            </p>
-            <dl className="mt-3 grid gap-3 md:grid-cols-3">
-              {nailGlossary.map((g) => (
-                <div key={g.id} className="rounded-2xl bg-cream p-3.5">
-                  <dt className="font-script text-2xl leading-none text-wine-700">{g.name}</dt>
-                  <dd className="mt-1.5 text-[0.93rem] leading-snug text-ink-soft">{g.text}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
           <p className="mt-3.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border-2 border-dashed border-blush-400 bg-cream px-5 py-3 text-center font-bold text-wine-800">
             <Sparkle className="h-4 w-4 text-wine-400" />
