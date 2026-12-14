@@ -78,7 +78,7 @@ export const nailServices: NailService[] = [
   {
     id: 'semi',
     name: 'Semipermanente',
-    description: 'Esmaltado en gel que se seca con lámpara: color parejo y mucho brillo sobre tu uña natural.',
+    description: 'Esmalte en gel que se seca con lámpara. Se aplica sobre tu uña natural y deja un color parejo y con mucho brillo.',
     price: 12000,
     points: 1,
     acceptsCharms: true,
@@ -86,7 +86,7 @@ export const nailServices: NailService[] = [
   {
     id: 'kapping',
     name: 'Kapping en gel',
-    description: 'Capa de gel sobre tu uña natural para darle resistencia y ayudarla a crecer fuerte.',
+    description: 'Una capa de gel sobre tu uña natural que la refuerza y la protege mientras crece. No agrega largo.',
     price: 14000,
     points: 1,
     acceptsCharms: true,
@@ -94,7 +94,7 @@ export const nailServices: NailService[] = [
   {
     id: 'soft',
     name: 'Soft gel',
-    description: 'Uñas de gel livianas y flexibles, con acabado natural.',
+    description: 'Tips de gel flexibles que se pegan a tu uña para darle largo y forma, con un acabado liviano y natural.',
     price: 16000,
     points: 2,
     acceptsCharms: true,
@@ -115,25 +115,6 @@ export const nailServices: NailService[] = [
     price: 5000,
     points: 0,
     acceptsCharms: false,
-  },
-]
-
-/** Glosario de la sección Servicios: qué significa cada servicio de uñas. */
-export const nailGlossary: { id: string; name: string; text: string }[] = [
-  {
-    id: 'semi',
-    name: 'Semipermanente',
-    text: 'Esmalte en gel que se seca con lámpara. Se aplica sobre tu uña natural y deja un color parejo y con mucho brillo.',
-  },
-  {
-    id: 'kapping',
-    name: 'Kapping en gel',
-    text: 'Una capa de gel sobre tu uña natural que la refuerza y la protege mientras crece. No agrega largo.',
-  },
-  {
-    id: 'soft',
-    name: 'Soft gel',
-    text: 'Tips de gel flexibles que se pegan a tu uña para darle largo y forma, con un acabado liviano y natural.',
   },
 ]
 

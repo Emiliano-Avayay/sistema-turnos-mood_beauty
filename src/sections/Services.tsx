@@ -1,10 +1,9 @@
-import { ArrowRight, BookOpen, Check, Info } from 'lucide-react'
+import { ArrowRight, Check, Info } from 'lucide-react'
 import {
   braidNotes,
   braidOptions,
   braidStyles,
   nailAddon,
-  nailGlossary,
   nailServices,
   promos,
 } from '../config/business'
@@ -111,20 +110,6 @@ export function Services() {
           <div className="mb-4 flex items-center gap-2 text-wine-700">
             <NailPolishIcon className="h-7 w-7" />
             <ScriptSubheading>Uñas</ScriptSubheading>
-          </div>
-          <div className="mb-4 rounded-3xl bg-blush-200/70 p-4 sm:p-5">
-            <p className="flex items-center gap-2 text-[0.95rem] font-extrabold text-wine-800">
-              <BookOpen className="h-5 w-5 text-wine-500" strokeWidth={1.8} aria-hidden="true" />
-              ¿Qué significa cada servicio?
-            </p>
-            <dl className="mt-3 grid gap-3 md:grid-cols-3">
-              {nailGlossary.map((g) => (
-                <div key={g.id} className="rounded-2xl bg-cream p-3.5">
-                  <dt className="font-script text-2xl leading-none text-wine-700">{g.name}</dt>
-                  <dd className="mt-1.5 text-[0.93rem] leading-snug text-ink-soft">{g.text}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
           <Showcase photos={nailsShowcase} kind="nails" />
           <div className="grid gap-3.5 md:grid-cols-2">
