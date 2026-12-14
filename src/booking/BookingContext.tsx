@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react'
 import { calculatePrice } from '../lib/pricing'
+import { smoothScrollToElement } from '../lib/smoothScroll'
 import { BOOKING_SECTION_ID, BookingContext } from './context'
 import { bookingReducer, initialBookingState, type Preset } from './state'
 
@@ -19,7 +20,8 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     dispatch({ type: 'preset', preset })
     // Esperar al render para que el configurador ya muestre la selección.
     window.requestAnimationFrame(() => {
-      document.getElementById(BOOKING_SECTION_ID)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      const section = document.getElementById(BOOKING_SECTION_ID)
+      if (section) smoothScrollToElement(section)
       document.getElementById('reservar-titulo')?.focus({ preventScroll: true })
     })
   }, [])
