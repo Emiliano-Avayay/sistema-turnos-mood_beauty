@@ -25,7 +25,7 @@ Pendiente de prueba manual: abrir el enlace desde un celular real con WhatsApp i
 - [ ] **Más fotos de trenzas** (hoy hay 2): agregarlas en `galleryItems` (categoría `trenzas`) y, si se quiere, en `braidsShowcase`. Las tarjetas de servicio de trenzas usan iconografía.
 - [ ] **Foto de Magalí** para "Sobre mí" (`aboutPhoto`, se recorta en círculo). Hoy: ilustración decorativa.
 - [ ] Más fotos de uñas si se quiere ampliar la galería (preferentemente 4:5, ~1200 px).
-- [ ] Confirmar con Magalí qué técnica es cada foto (semi / kapping / soft) para poder asociarlas a cada servicio (`servicePhotos`).
+- [ ] Fotos para Semipermanente, Soft gel y Retirado (hoy llevan ilustración): ya están asignadas Kapping y Service de soft gel (`servicePhotos`).
 - [ ] Confirmar que las clientas de las fotos aceptan su publicación.
 
 No se incluyeron reseñas ni trabajos de clientas inventados.

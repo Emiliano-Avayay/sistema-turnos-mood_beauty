@@ -21,6 +21,8 @@ export interface NailService {
   points: number
   /** Si admite el adicional de dijes/perlas/strass. */
   acceptsCharms: boolean
+  /** Condiciones cortas que se muestran como etiquetas en la tarjeta (opcional). */
+  conditions?: string[]
 }
 
 export interface NailAddon {

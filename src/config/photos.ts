@@ -29,12 +29,12 @@ const nails = {
   },
   lavanda: {
     src: 'photos/unas-lavanda-jardin.webp',
-    alt: 'Uñas cortas en tonos lavanda y rosa claro, con las manos entre plantas de jardín',
+    alt: 'Service de soft gel: uñas cortas en tonos lavanda y rosa claro, con las manos entre plantas de jardín',
     position: '50% 62%',
   },
   amarillo: {
     src: 'photos/unas-amarillo-flores.webp',
-    alt: 'Uñas cortas con puntas amarillo suave y flores rosas con puntitos blancos',
+    alt: 'Kapping en gel: uñas cortas con puntas amarillo suave y flores rosas con puntitos blancos',
     position: '50% 42%',
   },
 } satisfies Record<string, PhotoSlot>
@@ -62,22 +62,22 @@ export const heroPhotos: { primary: PhotoSlot; secondary: PhotoSlot } = {
 export const aboutPhoto: PhotoSlot = { alt: 'Magalí, de Mood Beauty' }
 
 /**
- * Miniatura de cada servicio. Se dejan sin foto a propósito: las fotos disponibles no permiten
- * asegurar qué técnica (semipermanente, kapping, soft gel) se usó en cada una.
+ * Miniatura de cada servicio. Solo llevan foto los servicios confirmados por Magalí
+ * (kapping y service de soft gel); el resto muestra una ilustración decorativa.
  */
 export const servicePhotos: Record<string, PhotoSlot> = {
   semi: { alt: 'Semipermanente' },
-  kapping: { alt: 'Kapping en gel' },
+  kapping: nails.amarillo,
   soft: { alt: 'Soft gel' },
-  service: { alt: 'Service de soft gel' },
+  service: nails.lavanda,
   removal: { alt: 'Retirado de uñas' },
   individual: { alt: 'Trenzas individuales' },
   pair: { alt: 'Dos trenzas en toda la cabeza' },
   loops: { alt: 'Trenzas con bucles' },
 }
 
-/** Fotos de la sección Servicios > Uñas (muestra general, sin asociarlas a una técnica). */
-export const nailsShowcase: PhotoSlot[] = [nails.lavanda, nails.amarillo]
+/** Fotos sueltas para Servicios > Uñas (se muestra con 2 o más; hoy las fotos van en cada servicio). */
+export const nailsShowcase: PhotoSlot[] = []
 
 /** Fotos de trenzas para Servicios > Trenzas (se muestra cuando hay 2 o más). */
 export const braidsShowcase: PhotoSlot[] = [braids.dosTrenzas, braids.rodete]

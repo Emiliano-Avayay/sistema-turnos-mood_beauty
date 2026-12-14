@@ -102,8 +102,8 @@ export const nailServices: NailService[] = [
   {
     id: 'service',
     name: 'Service de soft gel',
-    description:
-      'Si tu soft gel se hizo con Magalí hace menos de 21 días, querés cambiar el diseño y se te salieron hasta 3 uñas, se reutilizan los tips que ya tenés. Pasados los 21 días se cobra como soft gel.',
+    description: 'Renovamos el diseño de tu soft gel reutilizando los tips que ya tenés.',
+    conditions: ['Menos de 21 días', 'Si se te cayó alguna uña'],
     price: 12000,
     points: 1,
     acceptsCharms: false,
@@ -115,6 +115,25 @@ export const nailServices: NailService[] = [
     price: 5000,
     points: 0,
     acceptsCharms: false,
+  },
+]
+
+/** Glosario de la sección Servicios: qué significa cada servicio de uñas. */
+export const nailGlossary: { id: string; name: string; text: string }[] = [
+  {
+    id: 'semi',
+    name: 'Semipermanente',
+    text: 'Esmalte en gel que se seca con lámpara. Se aplica sobre tu uña natural y deja un color parejo y con mucho brillo.',
+  },
+  {
+    id: 'kapping',
+    name: 'Kapping en gel',
+    text: 'Una capa de gel sobre tu uña natural que la refuerza y la protege mientras crece. No agrega largo.',
+  },
+  {
+    id: 'soft',
+    name: 'Soft gel',
+    text: 'Tips de gel flexibles que se pegan a tu uña para darle largo y forma, con un acabado liviano y natural.',
   },
 ]
 

@@ -1,9 +1,10 @@
-import { ArrowRight, Info } from 'lucide-react'
+import { ArrowRight, BookOpen, Check, Info } from 'lucide-react'
 import {
   braidNotes,
   braidOptions,
   braidStyles,
   nailAddon,
+  nailGlossary,
   nailServices,
   promos,
 } from '../config/business'
@@ -21,6 +22,7 @@ import { getNailService } from '../lib/pricing'
 function ServiceCard({
   name,
   description,
+  conditions,
   photoId,
   kind,
   price,
@@ -29,6 +31,7 @@ function ServiceCard({
 }: {
   name: string
   description: string
+  conditions?: string[]
   photoId: string
   kind: PhotoKind
   price: React.ReactNode
@@ -43,6 +46,19 @@ function ServiceCard({
       <div className="flex min-w-0 flex-1 flex-col">
         <h4 className="text-lg font-extrabold leading-tight text-wine-800">{name}</h4>
         <p className="mt-0.5 text-[0.93rem] leading-snug text-ink-soft">{description}</p>
+        {conditions?.length ? (
+          <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Para hacerlo necesitás">
+            {conditions.map((c) => (
+              <li
+                key={c}
+                className="inline-flex items-center gap-1 rounded-full bg-blush-200 px-2.5 py-1 text-[0.8rem] font-bold leading-tight text-wine-800"
+              >
+                <Check className="h-3.5 w-3.5 shrink-0 text-wine-500" strokeWidth={2.4} aria-hidden="true" />
+                {c}
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2.5">
           {price}
           <Button size="sm" variant="soft" onClick={onChoose} aria-label={`${action}: ${name}`} iconRight={<ArrowRight className="h-4 w-4" />}>
@@ -103,6 +119,7 @@ export function Services() {
                 key={s.id}
                 name={s.name}
                 description={s.description}
+                conditions={s.conditions}
                 photoId={s.id}
                 kind="nails"
                 price={<PriceTag amount={formatARS(s.price)} />}
@@ -110,6 +127,20 @@ export function Services() {
                 action="Elegir"
               />
             ))}
+          </div>
+          <div className="mt-4 rounded-3xl bg-blush-200/70 p-4 sm:p-5">
+            <p className="flex items-center gap-2 text-[0.95rem] font-extrabold text-wine-800">
+              <BookOpen className="h-5 w-5 text-wine-500" strokeWidth={1.8} aria-hidden="true" />
+              ¿Qué significa cada servicio?
+            </p>
+            <dl className="mt-3 grid gap-3 md:grid-cols-3">
+              {nailGlossary.map((g) => (
+                <div key={g.id} className="rounded-2xl bg-cream p-3.5">
+                  <dt className="font-script text-2xl leading-none text-wine-700">{g.name}</dt>
+                  <dd className="mt-1.5 text-[0.93rem] leading-snug text-ink-soft">{g.text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           <p className="mt-3.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border-2 border-dashed border-blush-400 bg-cream px-5 py-3 text-center font-bold text-wine-800">
             <Sparkle className="h-4 w-4 text-wine-400" />
