@@ -105,7 +105,7 @@ export const nailServices: NailService[] = [
     description:
       'Si tu soft gel se hizo con Magalí hace menos de 21 días, querés cambiar el diseño y se te salieron hasta 3 uñas, se reutilizan los tips que ya tenés. Pasados los 21 días se cobra como soft gel.',
     price: 12000,
-    points: 0,
+    points: 1,
     acceptsCharms: false,
   },
   {
@@ -188,6 +188,7 @@ export const moodPoints = {
     { label: 'Semipermanente', points: 1 },
     { label: 'Kapping', points: 1 },
     { label: 'Soft gel', points: 2 },
+    { label: 'Service de soft gel', points: 1 },
     { label: 'Trenzas', points: 2 },
     { label: 'Promociones', points: 3 },
   ] satisfies PointsRule[],
