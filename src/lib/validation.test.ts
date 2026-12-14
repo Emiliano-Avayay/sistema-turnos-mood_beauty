@@ -15,7 +15,7 @@ const valid = (patch: Partial<RequestForm> = {}): RequestForm => ({
   category: 'nails',
   selection: { ...emptySelection, nailServiceId: 'semi' },
   date: '2026-01-28',
-  time: '14:00',
+  time: '15:00',
   name: 'Camila Pérez',
   payment: 'transferencia',
   notes: '',
@@ -95,7 +95,7 @@ describe('validateRequest', () => {
   })
 
   it('rechaza horarios con menos de 5 horas de anticipación', () => {
-    expect(validateRequest(valid({ date: '2026-01-26', time: '16:00' }), NOW).time).toBeTruthy()
+    expect(validateRequest(valid({ date: '2026-01-26', time: '15:00' }), NOW).time).toBeTruthy()
     expect(validateRequest(valid({ date: '2026-01-26', time: '18:00' }), NOW).time).toBeUndefined()
   })
 

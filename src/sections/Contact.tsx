@@ -1,9 +1,10 @@
 import { CalendarCheck, CalendarClock, CalendarX, Clock, MapPin, Wallet } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { bookingRules, business, policies } from '../config/business'
+import { business, policies } from '../config/business'
 import { Cherries, InstagramIcon, WhatsAppIcon } from '../components/decor'
 import { Button } from '../components/ui/Button'
 import { Container, SectionHeading } from '../components/ui/Layout'
+import { describeSchedule } from '../lib/dates'
 import { buildContactUrl } from '../lib/whatsapp'
 
 const policyIcons: Record<string, ReactNode> = {
@@ -88,7 +89,7 @@ export function Contact() {
                 <span>
                   <strong className="text-wine-800">Lunes a sábado</strong>
                   <span className="block text-sm text-ink-soft">
-                    Horarios habituales: {bookingRules.timeSlots.join(' · ')} hs. La disponibilidad cambia semanalmente.
+                    Horarios habituales — {describeSchedule()} La disponibilidad cambia semanalmente.
                   </span>
                 </span>
               </li>

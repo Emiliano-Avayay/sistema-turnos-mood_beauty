@@ -65,8 +65,8 @@ function NailsPanel() {
           Sumar {nailAddon.name.toLowerCase()} <span className="whitespace-nowrap text-wine-700">+{formatARS(nailAddon.price)}</span>
         </span>
         <span className="block text-sm text-ink-soft">
-          {charmsDisabled && service?.id === 'removal'
-            ? 'No se puede sumar al retirado.'
+          {charmsDisabled && (service?.id === 'removal' || service?.id === 'service')
+            ? 'No se puede sumar a este servicio.'
             : charmsDisabled
               ? 'Elegí primero un servicio de uñas.'
               : `Adicional ${nailAddon.unitLabel}.`}

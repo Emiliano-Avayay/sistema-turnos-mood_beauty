@@ -17,6 +17,7 @@ describe('calculatePrice — uñas', () => {
     expect(calculatePrice(sel({ nailServiceId: 'kapping' })).total).toBe(14000)
     expect(calculatePrice(sel({ nailServiceId: 'soft' })).total).toBe(16000)
     expect(calculatePrice(sel({ nailServiceId: 'removal' })).total).toBe(5000)
+    expect(calculatePrice(sel({ nailServiceId: 'service' })).total).toBe(12000)
   })
 
   it('los servicios de uñas no son estimados', () => {

@@ -57,11 +57,11 @@ async function runFlow(name, viewport) {
   // Hoy (lunes 26, 12:00): solo 18:00 cumple las 5 h de anticipación
   await page.getByRole('button', { name: /^lunes 26 de enero/ }).click()
   const disabledToday = await page.locator('input[type=radio]:disabled').count()
-  assert.equal(disabledToday, 4, 'hoy solo queda 18:00')
+  assert.equal(disabledToday, 3, 'hoy solo queda 18:00')
   log(`[${name}] anticipación mínima de 5 h: hoy solo queda 18:00`)
 
   await page.getByRole('button', { name: /^miércoles 28 de enero/ }).click()
-  await booking(page).getByText('14:00', { exact: true }).click()
+  await booking(page).getByText('15:00', { exact: true }).click()
   await shot('2-fecha')
 
   // "Otro horario": pide el detalle y vuelve a un horario habitual
@@ -72,7 +72,7 @@ async function runFlow(name, viewport) {
   await page.getByText('Otro horario a coordinar: después de las 20 hs').locator('visible=true').first().waitFor()
   await shot('2b-otro-horario')
   log(`[${name}] "Otro horario": exige detalle y lo muestra`)
-  await booking(page).getByText('14:00', { exact: true }).click()
+  await booking(page).getByText('15:00', { exact: true }).click()
   await page.getByRole('button', { name: 'Continuar' }).click()
 
   // 4) Datos
@@ -104,7 +104,7 @@ async function runFlow(name, viewport) {
   const message = decodeURIComponent(href.split('?text=')[1])
   for (const expected of [
     '¡Hola Magalí!', 'Camila Pérez', 'Promo: Trenzas + semipermanente', '3 trenzas cocidas', 'Dijes, perlas o strass',
-    '*Total:* $16.000', 'Miércoles 28 de enero', '14:00 hs', 'Transferencia', 'cerezas 🍒 & moños', 'foto de referencia', 'solicitud',
+    '*Total:* $16.000', 'Miércoles 28 de enero', '15:00 hs', 'Transferencia', 'cerezas 🍒 & moños', 'foto de referencia', 'solicitud',
   ]) assert.ok(message.includes(expected), `el mensaje debe incluir «${expected}»`)
   assert.ok(!/turno confirmado|reserva exitosa/i.test(message))
   assert.equal(await totalText(page), '$16.000', 'el resumen coincide con el mensaje')

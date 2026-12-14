@@ -119,15 +119,15 @@ describe('bookingReducer', () => {
   it('al cambiar de fecha se limpia un horario que ya no es solicitable', () => {
     const s = run([
       { type: 'setDate', date: '2026-01-28', now: NOW },
-      { type: 'setTime', time: '09:00' },
+      { type: 'setTime', time: '08:00' },
       { type: 'setDate', date: '2026-01-26', now: NOW },
     ])
     expect(s.time).toBe('')
     const kept = run([
       { type: 'setDate', date: '2026-01-28', now: NOW },
-      { type: 'setTime', time: '14:00' },
+      { type: 'setTime', time: '15:00' },
       { type: 'setDate', date: '2026-01-29', now: NOW },
     ])
-    expect(kept.time).toBe('14:00')
+    expect(kept.time).toBe('15:00')
   })
 })

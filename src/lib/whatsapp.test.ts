@@ -10,7 +10,7 @@ const make = (selection: Partial<OrderSelection>, patch: Partial<WhatsAppRequest
     selection: sel,
     price: calculatePrice(sel),
     date: '2026-01-28',
-    time: '14:00',
+    time: '15:00',
     payment: 'transferencia',
     notes: '',
     ...patch,
@@ -43,7 +43,7 @@ describe('buildWhatsAppMessage', () => {
     expect(msg).toContain('Semipermanente: $12.000')
     expect(msg).toContain('*Total:* $12.000')
     expect(msg).toContain('Miércoles 28 de enero')
-    expect(msg).toContain('14:00 hs')
+    expect(msg).toContain('15:00 hs')
     expect(msg).toContain('Transferencia')
   })
 

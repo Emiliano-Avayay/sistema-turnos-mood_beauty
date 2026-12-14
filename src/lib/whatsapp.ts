@@ -47,6 +47,10 @@ export function buildWhatsAppMessage(req: WhatsAppRequest): string {
     out.push('(El precio de las trenzas puede variar según tamaño y cantidad.)')
   }
   out.push('')
+  if (req.selection.nailServiceId === 'service') {
+    out.push('(Service de soft gel: corresponde si pasaron menos de 21 días desde el soft gel; Magalí lo verifica.)')
+    out.push('')
+  }
   out.push(`*Fecha preferida:* ${formatDateLongCap(req.date)}`)
   out.push(`*Horario preferido:* ${formatTimePreference(req.time, cleanText(req.otherTime ?? ''))}`)
   if (req.time === OTHER_TIME) out.push('(Ninguno de los horarios habituales me sirve: coordinemos uno distinto.)')

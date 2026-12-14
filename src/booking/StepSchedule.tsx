@@ -7,6 +7,7 @@ import {
   formatDateLongCap,
   formatTimePreference,
   OTHER_TIME,
+  slotsFor,
   getDateWindow,
   getMonthCells,
   isDateSelectable,
@@ -136,7 +137,7 @@ export function StepSchedule() {
           <Clock className="h-4 w-4 text-wine-500" /> Horario preferido
         </legend>
         <div className="flex flex-wrap gap-2">
-          {bookingRules.timeSlots.map((time) => (
+          {(hasDate ? slotsFor(state.date) : bookingRules.slots.weekdays).map((time) => (
             <ChoiceChip
               key={time}
               name={timeName}

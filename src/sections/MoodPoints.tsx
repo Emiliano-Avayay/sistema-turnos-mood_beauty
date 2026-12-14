@@ -1,5 +1,5 @@
 import { Droplets, Gift, Layers, Megaphone } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { moodPoints } from '../config/business'
 import { BraidIcon, Heart, NailPolishIcon, Sparkle } from '../components/decor'
 import { Container, SectionHeading } from '../components/ui/Layout'
@@ -20,6 +20,7 @@ export function PointsBanner() {
   const { pointsPerReward, rewardDiscountPercent, referralDiscountPercent } = moodPoints
   return (
     <a
+      id="points-banner"
       href="#mood-points"
       className="group block bg-wine-700 text-white transition hover:bg-wine-800 focus-visible:outline-offset-[-4px]"
     >
@@ -32,6 +33,52 @@ export function PointsBanner() {
         </span>
         <span className="text-sm font-extrabold underline underline-offset-4 group-hover:no-underline">Ver cómo suman</span>
       </Container>
+    </a>
+  )
+}
+
+/**
+ * Etiqueta flotante en la esquina: aparece al pasar la cinta de puntos y desaparece cuando
+ * la sección de Mood Points ya está a la vista. Lleva a la sección.
+ */
+export function PointsBadge() {
+  const [bannerVisible, setBannerVisible] = useState(true)
+  const [sectionVisible, setSectionVisible] = useState(false)
+  const [bookingVisible, setBookingVisible] = useState(false)
+
+  useEffect(() => {
+    const banner = document.getElementById('points-banner')
+    const section = document.getElementById('mood-points')
+    const booking = document.getElementById('reservar')
+    if (!banner || !section || !booking || !('IntersectionObserver' in window)) return
+    const a = new IntersectionObserver(([e]) => setBannerVisible(e.isIntersecting), { threshold: 0 })
+    const b = new IntersectionObserver(([e]) => setSectionVisible(e.isIntersecting), { threshold: 0.15 })
+    const c = new IntersectionObserver(([e]) => setBookingVisible(e.isIntersecting), { threshold: 0.05 })
+    a.observe(banner)
+    b.observe(section)
+    c.observe(booking)
+    return () => {
+      a.disconnect()
+      b.disconnect()
+      c.disconnect()
+    }
+  }, [])
+
+  const show = !bannerVisible && !sectionVisible && !bookingVisible
+  return (
+    <a
+      href="#mood-points"
+      tabIndex={show ? 0 : -1}
+      aria-hidden={!show}
+      className={`fixed bottom-24 left-3 z-30 flex items-center gap-2 rounded-full bg-wine-700 py-2.5 pl-3 pr-4 text-sm font-extrabold text-white shadow-[var(--shadow-lift)] transition duration-300 hover:bg-wine-800 lg:bottom-6 lg:left-6 ${
+        show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+      }`}
+    >
+      <Gift className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
+      <span className="leading-tight">
+        Mood Points
+        <span className="block text-[0.72rem] font-bold text-blush-200">{moodPoints.rewardDiscountPercent}% OFF cada {moodPoints.pointsPerReward} puntos</span>
+      </span>
     </a>
   )
 }

@@ -69,6 +69,7 @@ export const servicePhotos: Record<string, PhotoSlot> = {
   semi: { alt: 'Semipermanente' },
   kapping: { alt: 'Kapping en gel' },
   soft: { alt: 'Soft gel' },
+  service: { alt: 'Service de soft gel' },
   removal: { alt: 'Retirado de uñas' },
   individual: { alt: 'Trenzas individuales' },
   pair: { alt: 'Dos trenzas en toda la cabeza' },

@@ -8,7 +8,7 @@ import { bookingRules } from '../config/business'
 
 export type BookingRules = Pick<
   typeof bookingRules,
-  'openWeekdays' | 'timeSlots' | 'minLeadHours' | 'maxAdvanceDays' | 'utcOffsetMinutes'
+  'openWeekdays' | 'slots' | 'minLeadHours' | 'maxAdvanceDays' | 'utcOffsetMinutes'
 >
 
 const MS_MIN = 60_000
@@ -73,6 +73,22 @@ export function slotInstant(date: string, time: string, rules: BookingRules = bo
   return new Date(utc)
 }
 
+/** Horarios habituales de una fecha (distintos de lunes a viernes y sábado). */
+export function slotsFor(date: string, rules: BookingRules = bookingRules): string[] {
+  if (!isOpenDay(date, rules)) return []
+  return weekdayOf(date) === 6 ? rules.slots.saturday : rules.slots.weekdays
+}
+
+/** ["08:00","10:00"] → "8 · 10 hs". */
+export function formatSlotList(slots: string[]): string {
+  return `${slots.map((s) => String(Number(s.slice(0, 2)))).join(' · ')} hs`
+}
+
+/** Resumen legible de los horarios de atención. */
+export function describeSchedule(rules: BookingRules = bookingRules): string {
+  return `Lunes a viernes: ${formatSlotList(rules.slots.weekdays)}. Sábados: ${formatSlotList(rules.slots.saturday)}.`
+}
+
 export function isOpenDay(date: string, rules: BookingRules = bookingRules): boolean {
   return rules.openWeekdays.includes(weekdayOf(date))
 }
@@ -84,8 +100,7 @@ export function isSlotAvailable(
   now: Date,
   rules: BookingRules = bookingRules,
 ): boolean {
-  if (!rules.timeSlots.includes(time)) return false
-  if (!isOpenDay(date, rules)) return false
+  if (!slotsFor(date, rules).includes(time)) return false
   const instant = slotInstant(date, time, rules)
   if (!instant) return false
   const earliest = now.getTime() + rules.minLeadHours * MS_HOUR
@@ -96,12 +111,12 @@ export function isSlotAvailable(
 /** Una fecha es seleccionable si es día de atención y queda al menos un horario solicitable. */
 export function isDateSelectable(date: string, now: Date, rules: BookingRules = bookingRules): boolean {
   if (!parseDateString(date)) return false
-  return rules.timeSlots.some((time) => isSlotAvailable(date, time, now, rules))
+  return slotsFor(date, rules).some((time) => isSlotAvailable(date, time, now, rules))
 }
 
 /** Horarios solicitables de una fecha. */
 export function getAvailableSlots(date: string, now: Date, rules: BookingRules = bookingRules): string[] {
-  return rules.timeSlots.filter((time) => isSlotAvailable(date, time, now, rules))
+  return slotsFor(date, rules).filter((time) => isSlotAvailable(date, time, now, rules))
 }
 
 /** Primer y último día (inclusive) dentro de la ventana de solicitud. */

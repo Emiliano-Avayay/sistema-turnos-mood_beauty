@@ -1,9 +1,10 @@
 import { ArrowLeft, ArrowRight, Info } from 'lucide-react'
 import { useEffect, useMemo, useRef } from 'react'
-import { business, bookingRules } from '../config/business'
+import { business } from '../config/business'
 import { Bow, Cherries, Sparkle, WhatsAppIcon } from '../components/decor'
 import { Button } from '../components/ui/Button'
 import { Container, SectionHeading } from '../components/ui/Layout'
+import { describeSchedule } from '../lib/dates'
 import { formatARS } from '../lib/format'
 import { firstInvalidStep, validateRequest, validateStep, type StepId } from '../lib/validation'
 import { buildWhatsAppMessage, buildWhatsAppUrl } from '../lib/whatsapp'
@@ -252,7 +253,7 @@ export function BookingSection() {
           <aside className="hidden lg:sticky lg:top-24 lg:block" aria-label="Resumen de tu pedido">
             <OrderSummary />
             <p className="mt-3 px-1 text-sm text-ink-soft">
-              Atención de lunes a sábado · {bookingRules.timeSlots.join(' · ')} hs. La disponibilidad cambia semanalmente.
+              Atención de lunes a sábado. {describeSchedule()} La disponibilidad cambia semanalmente.
             </p>
           </aside>
         </div>

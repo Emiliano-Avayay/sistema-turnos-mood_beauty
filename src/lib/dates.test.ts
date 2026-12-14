@@ -67,7 +67,7 @@ describe('disponibilidad de solicitud', () => {
   it('exige cinco horas de anticipación', () => {
     // ahora 12:00 → el primer horario solicitable de hoy es 18:00 (>= 17:00)
     expect(getAvailableSlots('2026-01-26', NOW)).toEqual(['18:00'])
-    expect(isSlotAvailable('2026-01-26', '16:00', NOW)).toBe(false)
+    expect(isSlotAvailable('2026-01-26', '15:00', NOW)).toBe(false)
     // exactamente 5 horas de anticipación es válido
     const at13 = new Date('2026-01-26T13:00:00-03:00')
     expect(isSlotAvailable('2026-01-26', '18:00', at13)).toBe(true)
@@ -83,16 +83,21 @@ describe('disponibilidad de solicitud', () => {
 
   it('limita la anticipación máxima a unos 45 días', () => {
     // 45 días después: jueves 12 de marzo de 2026, 12:00
-    expect(isSlotAvailable('2026-03-12', '11:00', NOW)).toBe(true)
-    expect(isSlotAvailable('2026-03-12', '14:00', NOW)).toBe(false)
+    expect(isSlotAvailable('2026-03-12', '10:00', NOW)).toBe(true)
+    expect(isSlotAvailable('2026-03-12', '15:00', NOW)).toBe(false)
     expect(isDateSelectable('2026-03-13', NOW)).toBe(false)
   })
 
   it('solo permite los horarios habituales', () => {
-    expect(isSlotAvailable('2026-01-28', '10:00', NOW)).toBe(false)
-    for (const time of ['09:00', '11:00', '14:00', '16:00', '18:00']) {
+    expect(isSlotAvailable('2026-01-28', '11:00', NOW)).toBe(false)
+    for (const time of ['08:00', '10:00', '15:00', '18:00']) {
       expect(isSlotAvailable('2026-01-28', time, NOW)).toBe(true)
     }
+  })
+
+  it('los sábados no hay horario de las 18', () => {
+    expect(getAvailableSlots('2026-01-31', NOW)).toEqual(['08:00', '10:00', '15:00'])
+    expect(isSlotAvailable('2026-01-31', '18:00', NOW)).toBe(false)
   })
 
   it('devuelve la ventana de fechas', () => {

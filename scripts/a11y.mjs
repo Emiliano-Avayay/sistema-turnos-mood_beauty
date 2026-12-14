@@ -33,7 +33,7 @@ for (const [name, viewport] of [['móvil 390', { width: 390, height: 844 }], ['e
   await page.getByRole('button', { name: 'Continuar' }).click() // errores visibles
   await audit(page, `${name}: paso 2 con errores`)
   await page.getByRole('button', { name: /^miércoles 28 de enero/ }).click()
-  await page.locator('#reservar').getByText('14:00', { exact: true }).click()
+  await page.locator('#reservar').getByText('15:00', { exact: true }).click()
   await page.getByRole('button', { name: 'Continuar' }).click()
   await page.getByRole('button', { name: 'Continuar' }).click() // errores de datos
   await audit(page, `${name}: paso 3 con errores`)

@@ -30,11 +30,14 @@ Pendiente de prueba manual: abrir el enlace desde un celular real con WhatsApp i
 
 No se incluyeron reseñas ni trabajos de clientas inventados.
 
-## Cambios pedidos (diciembre) — pendientes de definir
+## Cambios de diciembre (ya aplicados)
 
-- [ ] **Horarios habituales**: se pidió cambiarlos pero faltan los nuevos valores (hoy 09, 11, 14, 16, 18 hs → `bookingRules.timeSlots`). La opción **"Otro horario"** ya está: la clienta escribe qué horario le viene bien y se envía en el mensaje.
-- [ ] **Retirado / service de soft gel $12.000**: falta aclarar cómo se cobra. Hoy "Retirado" ($5.000) aclara que es retiro de manicura hecha en otro lugar. La condición (soft gel a $12.000 si se hace antes de los 21 días, con hasta 3 uñas pegadas por desprendimiento y cambio de diseño) no está cargada como servicio ni regla de precio hasta confirmarla.
-- [ ] Revisar con Magalí las descripciones nuevas de semipermanente, kapping, soft gel y retirado.
+- ✅ Horarios: lunes a viernes 8, 10, 15 y 18 hs; sábados 8, 10 y 15 hs (`bookingRules.slots`). Más la opción "Otro horario", que se envía en el mensaje.
+- ✅ Soft gel $16.000 · Retirado $5.000 (retiro de manicura de otra persona/lugar) · **Service de soft gel $12.000** (soft gel hecho con Magalí hace menos de 21 días, hasta 3 uñas despegadas y cambio de diseño, reutilizando los tips; pasados 21 días se cobra como soft gel).
+- ✅ Referidos 20 %, Mood Points destacado (cinta bajo el inicio + etiqueta flotante en la esquina).
+- [ ] Confirmar con Magalí: se pasó el valor "17 mil" del soft gel, pero el precio cargado es **$16.000** (el que se indicó antes). ¿Cuál vale?
+- [ ] Confirmar con Magalí: el Service de soft gel no suma dijes/perlas ni puntos Mood; el sitio no verifica los 21 días (el mensaje avisa que ella lo verifica).
+- [ ] Revisar con Magalí las descripciones de semipermanente, kapping y soft gel (las redacté yo).
 
 ## Textos a validar con Magalí — `src/config/business.ts`
 

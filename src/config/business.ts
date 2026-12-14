@@ -56,7 +56,12 @@ export const bookingRules = {
   /** Días de atención (0 = domingo … 6 = sábado). Lunes a sábado. */
   openWeekdays: [1, 2, 3, 4, 5, 6],
   /** Horarios habituales (preferencias, no horarios confirmados). */
-  timeSlots: ['09:00', '11:00', '14:00', '16:00', '18:00'],
+  slots: {
+    /** Lunes a viernes. */
+    weekdays: ['08:00', '10:00', '15:00', '18:00'],
+    /** Sábados. */
+    saturday: ['08:00', '10:00', '15:00'],
+  },
   /** Anticipación mínima para solicitar, en horas. */
   minLeadHours: 5,
   /** Anticipación máxima para solicitar, en días. */
@@ -95,9 +100,18 @@ export const nailServices: NailService[] = [
     acceptsCharms: true,
   },
   {
+    id: 'service',
+    name: 'Service de soft gel',
+    description:
+      'Si tu soft gel se hizo con Magalí hace menos de 21 días, querés cambiar el diseño y se te salieron hasta 3 uñas, se reutilizan los tips que ya tenés. Pasados los 21 días se cobra como soft gel.',
+    price: 12000,
+    points: 0,
+    acceptsCharms: false,
+  },
+  {
     id: 'removal',
     name: 'Retirado',
-    description: 'Retiro de manicura realizada en otro lugar, cuidando tus uñas.',
+    description: 'Retiro de manicura de otra persona o lugar: para uñas que ya tienen esmalte o producto puesto.',
     price: 5000,
     points: 0,
     acceptsCharms: false,

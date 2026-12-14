@@ -1,6 +1,6 @@
 /** Tipos del dominio comercial de Mood Beauty. */
 
-export type NailServiceId = 'semi' | 'kapping' | 'soft' | 'removal'
+export type NailServiceId = 'semi' | 'kapping' | 'soft' | 'service' | 'removal'
 export type BraidModeId = 'individual' | 'pair' | 'loops'
 export type BraidStyleId =
   | 'comunes'
@@ -51,7 +51,7 @@ export interface BraidStyle {
 export interface Promo {
   id: PromoId
   name: string
-  nailServiceId: Exclude<NailServiceId, 'removal'>
+  nailServiceId: Exclude<NailServiceId, 'removal' | 'service'>
   price: number
   maxBraids: number
 }

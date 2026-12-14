@@ -7,7 +7,7 @@ import { About } from './sections/About'
 import { Contact } from './sections/Contact'
 import { Gallery } from './sections/Gallery'
 import { Hero } from './sections/Hero'
-import { MoodPointsSection, PointsBanner } from './sections/MoodPoints'
+import { MoodPointsSection, PointsBadge, PointsBanner } from './sections/MoodPoints'
 import { Services } from './sections/Services'
 
 export default function App() {
@@ -32,6 +32,7 @@ export default function App() {
       </main>
       <Footer />
       <FloatingCta />
+      <PointsBadge />
     </BookingProvider>
   )
 }
