@@ -15,7 +15,7 @@ Pendiente de prueba manual: abrir el enlace desde un celular real con WhatsApp i
 ## Marca
 
 - [ ] **Logo definitivo** → reemplazar `components/ui/Logo.tsx` (hoy es un logotipo provisorio de tipografía + moño).
-- [ ] **Favicon definitivo** → `public/favicon.svg` (hoy: moño provisorio).
+- ✅ Favicon: azucena del logo sobre bordó (`public/favicon.ico`, `favicon-48.png`, `favicon-192.png`, `apple-touch-icon.png`), generado desde `logo.webp`.
 - [ ] **Imagen Open Graph definitiva** → `public/og-image.png` (hoy generada con `npm run og`, solo marca, sin fotos).
 
 ## Fotografías — `src/config/photos.ts` (archivos en `public/photos/`, originales en `fotos-originales/`)
