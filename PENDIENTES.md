@@ -20,12 +20,12 @@ Pendiente de prueba manual: abrir el enlace desde un celular real con WhatsApp i
 
 ## Fotografías — `src/config/photos.ts` (archivos en `public/photos/`, originales en `fotos-originales/`)
 
-✅ Incorporadas 4 fotos reales de uñas y 2 de trenzas (WebP 1000 px): Hero (uñas + trenzas), Servicios > Uñas (2), Servicios > Trenzas (2) y Galería (las 6). Textos `alt` descriptivos, sin atribuir técnicas.
+✅ Incorporadas 6 fotos reales de uñas y 3 de trenzas (WebP 1000 px): Hero (uñas + trenzas), tarjetas de Semipermanente, Kapping, Soft gel, Service y «Dos trenzas en toda la cabeza», Servicios > Trenzas y Galería (las 9). Foto de Magalí en «Sobre mí». Textos `alt` descriptivos, sin atribuir técnicas.
 
 - [ ] **Más fotos de trenzas** (hoy hay 2): agregarlas en `galleryItems` (categoría `trenzas`) y, si se quiere, en `braidsShowcase`. Las tarjetas de servicio de trenzas usan iconografía.
-- [ ] **Foto de Magalí** para "Sobre mí" (`aboutPhoto`, se recorta en círculo). Hoy: ilustración decorativa.
 - [ ] Más fotos de uñas si se quiere ampliar la galería (preferentemente 4:5, ~1200 px).
-- [ ] Fotos para Semipermanente, Soft gel y Retirado (hoy llevan ilustración): ya están asignadas Kapping y Service de soft gel (`servicePhotos`).
+- [ ] Foto para Retirado y para las otras tarjetas de trenzas (hoy llevan ilustración); el resto de las tarjetas ya tiene foto (`servicePhotos`).
+- [ ] Confirmar que Magalí está de acuerdo con la selfie de «Sobre mí» y qué foto va en cada servicio (las asignaciones de Semipermanente y Soft gel las eligió la dueña).
 - [ ] Confirmar que las clientas de las fotos aceptan su publicación.
 
 No se incluyeron reseñas ni trabajos de clientas inventados.

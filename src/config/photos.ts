@@ -32,6 +32,16 @@ const nails = {
     alt: 'Service de soft gel: uñas cortas en tonos lavanda y rosa claro, con las manos entre plantas de jardín',
     position: '50% 62%',
   },
+  rosaBrillos: {
+    src: 'photos/unas-rosa-brillos.webp',
+    alt: 'Uñas cortas rosas con brillos plateados, sobre un fondo holográfico',
+    position: '50% 35%',
+  },
+  mariposa: {
+    src: 'photos/unas-mariposa-celeste.webp',
+    alt: 'Uñas almendradas con french celeste y una mariposa celeste y blanca dibujada, con puntitos y un strass',
+    position: '40% 50%',
+  },
   amarillo: {
     src: 'photos/unas-amarillo-flores.webp',
     alt: 'Kapping en gel: uñas cortas con puntas amarillo suave y flores rosas con puntitos blancos',
@@ -45,6 +55,11 @@ const braids = {
     alt: 'Cabello oscuro peinado con dos trenzas pegadas a la cabeza, atadas con un moño de cinta celeste',
     position: '50% 38%',
   },
+  dosTrenzasRodete: {
+    src: 'photos/trenzas-dos-trenzas-rodete.webp',
+    alt: 'Cabello oscuro con dos trenzas que bordean la cabeza y se unen en un rodete bajo, visto desde arriba',
+    position: '50% 45%',
+  },
   rodete: {
     src: 'photos/trenzas-rodete-trenzado.webp',
     alt: 'Cabello castaño recogido en un rodete con trenzas que bordean la cabeza, visto de atrás',
@@ -55,24 +70,27 @@ const braids = {
 /** Hero: una polaroid de uñas y una de trenzas. */
 export const heroPhotos: { primary: PhotoSlot; secondary: PhotoSlot } = {
   primary: nails.cereza,
-  secondary: braids.dosTrenzas,
+  secondary: braids.dosTrenzasRodete,
 }
 
 /** Sin foto: se muestra una ilustración decorativa. */
-export const aboutPhoto: PhotoSlot = { alt: 'Magalí, de Mood Beauty' }
+export const aboutPhoto: PhotoSlot = {
+  src: 'photos/magali-paleta-colores.webp',
+  alt: 'Magalí, de Mood Beauty, con guantes negros mostrando una paleta de colores de uñas',
+  position: '50% 28%',
+}
 
 /**
- * Miniatura de cada servicio. Solo llevan foto los servicios confirmados por Magalí
- * (kapping y service de soft gel); el resto muestra una ilustración decorativa.
+ * Miniatura de cada servicio. Los que no tienen foto muestran una ilustración decorativa.
  */
 export const servicePhotos: Record<string, PhotoSlot> = {
-  semi: { alt: 'Semipermanente' },
+  semi: nails.rosaBrillos,
   kapping: nails.amarillo,
-  soft: { alt: 'Soft gel' },
+  soft: nails.mariposa,
   service: nails.lavanda,
   removal: { alt: 'Retirado de uñas' },
   individual: { alt: 'Trenzas individuales' },
-  pair: { alt: 'Dos trenzas en toda la cabeza' },
+  pair: braids.dosTrenzasRodete,
   loops: { alt: 'Trenzas con bucles' },
 }
 
@@ -89,4 +107,7 @@ export const galleryItems: GalleryItem[] = [
   { id: 't1', category: 'trenzas', ...braids.dosTrenzas },
   { id: 't2', category: 'trenzas', ...braids.rodete },
   { id: 'u4', category: 'unas', ...nails.amarillo },
+  { id: 'u5', category: 'unas', ...nails.rosaBrillos },
+  { id: 'u6', category: 'unas', ...nails.mariposa },
+  { id: 't3', category: 'trenzas', ...braids.dosTrenzasRodete },
 ]
