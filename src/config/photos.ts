@@ -97,8 +97,8 @@ export const servicePhotos: Record<string, PhotoSlot> = {
 /** Fotos sueltas para Servicios > Uñas (se muestra con 2 o más; hoy las fotos van en cada servicio). */
 export const nailsShowcase: PhotoSlot[] = []
 
-/** Fotos de trenzas para Servicios > Trenzas (se muestra cuando hay 2 o más). */
-export const braidsShowcase: PhotoSlot[] = [braids.dosTrenzas, braids.rodete]
+/** Fotos sueltas para Servicios > Trenzas (se muestra con 2 o más). Hoy vacío: esas fotos van solo en la galería. */
+export const braidsShowcase: PhotoSlot[] = []
 
 export const galleryItems: GalleryItem[] = [
   { id: 'u1', category: 'unas', ...nails.cereza },
